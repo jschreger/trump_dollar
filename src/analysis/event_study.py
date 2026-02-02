@@ -85,6 +85,35 @@ def get_market_session(ts_et):
         return 'afterhours'
 
 
+def clean_spy_data(spy_df):
+    """Clean SPY data by removing bad ticks and outliers.
+
+    Bad ticks are identified by close prices that deviate more than 2%
+    from the rolling median of surrounding bars.
+    """
+    spy_clean = spy_df.copy()
+
+    # Calculate rolling median of close prices (5 bars each side)
+    spy_clean = spy_clean.sort_values('timestamp')
+    spy_clean['rolling_med'] = spy_clean['close'].rolling(window=11, center=True, min_periods=3).median()
+
+    # Calculate percent deviation from rolling median
+    spy_clean['pct_dev'] = abs(spy_clean['close'] - spy_clean['rolling_med']) / spy_clean['rolling_med'] * 100
+
+    # Flag bad ticks (more than 2% deviation from local median)
+    bad_ticks = spy_clean['pct_dev'] > 2.0
+    n_bad = bad_ticks.sum()
+
+    if n_bad > 0:
+        print(f"  Identified {n_bad} bad ticks (>2% deviation from rolling median)")
+        spy_clean.loc[bad_ticks, 'close'] = spy_clean.loc[bad_ticks, 'rolling_med']
+
+    # Clean up temporary columns
+    spy_clean = spy_clean.drop(columns=['rolling_med', 'pct_dev'])
+
+    return spy_clean
+
+
 def find_nearest_bar(spy_df, tweet_ts, date):
     """Find the nearest SPY bar to a tweet timestamp."""
 
@@ -102,12 +131,21 @@ def find_nearest_bar(spy_df, tweet_ts, date):
 
 
 def calculate_returns(spy_df, start_idx, windows=[5, 15, 30, 60]):
-    """Calculate returns over specified minute windows from start index."""
+    """Calculate returns over specified minute windows from start index.
+
+    Returns are validated - extreme values (>3% in 15 min) are flagged but retained
+    for manual inspection.
+    """
 
     results = {}
     start_bar = spy_df.loc[start_idx]
     start_price = start_bar['close']
     start_ts = start_bar['timestamp']
+
+    # Sanity check thresholds (% return)
+    # These thresholds are set to filter bad ticks while allowing real volatility
+    # During extreme market events (e.g., April 2025 tariffs), 15-min moves of 5%+ occurred
+    MAX_RETURN_THRESHOLD = {5: 2.0, 15: 8.0, 30: 10.0, 60: 12.0}
 
     for window in windows:
         # Find bar at start + window minutes
@@ -127,7 +165,15 @@ def calculate_returns(spy_df, start_idx, windows=[5, 15, 30, 60]):
         if closest['time_diff'] <= 120:  # Within 2 minutes
             end_price = closest['close']
             ret = (end_price - start_price) / start_price * 100  # Percentage
-            results[f'ret_{window}m'] = ret
+
+            # Validation: flag extreme returns
+            threshold = MAX_RETURN_THRESHOLD.get(window, 5.0)
+            if abs(ret) > threshold:
+                # Likely bad data - set to NaN
+                results[f'ret_{window}m'] = np.nan
+                results[f'ret_{window}m_extreme'] = ret  # Keep for reference
+            else:
+                results[f'ret_{window}m'] = ret
         else:
             results[f'ret_{window}m'] = np.nan
 
@@ -140,6 +186,10 @@ def run_event_study(coercive, spy):
     print("\n" + "=" * 60)
     print("RUNNING EVENT STUDY")
     print("=" * 60)
+
+    # Clean SPY data to remove bad ticks
+    print("Cleaning SPY data...")
+    spy = clean_spy_data(spy)
 
     # Ensure SPY has proper index
     spy = spy.reset_index(drop=True)

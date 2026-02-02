@@ -67,3 +67,32 @@ Patterns and rules to prevent repeated mistakes.
 **Pattern**: Full year queries timeout due to massive data volume
 
 **Rule**: Query WRDS by specific dates, not date ranges. Use per-day tables: `taqm_YYYY.ctm_YYYYMMDD`
+
+---
+
+## Market Data Quality
+
+### Bad Ticks in Minute Data
+**Pattern**: SPY minute data contained erroneous price quotes (bad ticks) showing impossible intraday moves (e.g., -40% in one minute)
+
+**Rule**: Clean tick data before analysis:
+1. Calculate rolling median of prices (11-bar window)
+2. Flag bars where close deviates >2% from rolling median
+3. Replace bad tick prices with rolling median
+4. Log count of cleaned ticks for transparency
+
+### Validate Returns Against Daily Data
+**Pattern**: Event study showed 15-min returns with 30% standard deviation - impossible when daily returns have 1% std
+
+**Rule**: Before trusting return calculations:
+1. Compare intraday return distributions to daily returns
+2. Intraday std should be < daily std (typically much less)
+3. If intraday extremes exceed daily range, investigate data quality
+
+### Don't Multiply By 100 Twice
+**Pattern**: Returns stored as percentages (already *100) were multiplied by 100 again in figure generation
+
+**Rule**: Document units clearly. Returns stored as:
+- 0.05 = 5% if decimal form
+- 5.0 = 5% if percentage form
+Check by inspecting raw data values before applying transformations
