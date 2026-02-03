@@ -1,0 +1,6 @@
+## Revise and Improve the paper
+1. Read the main.tex as if you were a referee for an economics journal.  In particular, spawn 5 agents, one from the American Economic Review, one from the Quarterly Journal of Economics, one from Econometrica, one for the Journal of International Economics, and one from the Journal of Econometrics.  Read the paper carefully and write a detailed referee report, including your recommendation of whether to reject the paper or give it a revise and resubmit.  Provide 3-7 major points of concern and suggestions for how the paper is to improve.
+2. Once all the referee reports are back, read them carefully and consolidate the criticism. 
+3. Then form a detailed plan of how you can respond to them.  If there are important comments you cannot address, highlight those.  Make clear which ones you can address and give a detailed plan for how to do (i.e. including new data collection)
+4. Present me your summary plan and then I will tell to you whether to proceed with the new analysis and rewrite the paper accordingly. 
+5. Ask me detailed questions about this proposal before beginning anything.  

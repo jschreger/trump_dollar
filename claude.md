@@ -1,3 +1,62 @@
+## Academic Writing Style (Schreger Style)
+
+When writing academic papers, follow these conventions:
+
+### Prose Flow
+- Write in continuous flowing prose. Avoid bullet points in body text.
+- Paragraphs should be substantial (8-15 sentences) with ideas developing naturally.
+- Use transitions between ideas rather than enumerated lists.
+- Convert lists to integrated sentences: "Our analysis proceeds in three steps: first..., second..., and third..."
+
+### Research Questions & Hypotheses
+- NEVER use formal numbered hypotheses (H1, H2) or research questions (RQ1, RQ2).
+- Weave research questions naturally into introductory prose.
+- State findings directly without "Finding 1:", "Result 1:" labels.
+
+### Voice & Tone
+- Use first person plural throughout: "We find...", "We document...", "We show..."
+- Active voice preferred over passive.
+
+### Literature Integration
+- Cite papers inline as part of flowing sentences.
+- Good: "Building on the framework of Pastor and Veronesi (2012), we examine..."
+- Bad: "Pastor and Veronesi (2012) find X. Baker et al. (2016) find Y." (staccato listing)
+
+### Lists & Enumeration
+- Tables are for data/statistics only, never for summarizing findings.
+- If a list is absolutely necessary, keep it short and integrate into paragraph flow.
+- Examples should be woven naturally: "For example, when the US government pressured ASML..."
+
+### Statistical Reporting
+- NEVER put p-values in the abstract. State findings qualitatively ("significant", "no effect").
+- P-values should be rare in main text. Report them in tables, reference significance in prose.
+- Good: "The correlation is statistically significant at conventional levels."
+- Bad: "The correlation is -0.15 (p = 0.009)." in running text.
+
+### Paper Structure
+- NO table of contents in working papers.
+- NO separate "Preview of Results" subsection - weave preview into introduction naturally.
+- NO separate "Contribution" subsection - weave contributions into the introduction flow.
+- Introduction should flow: motivation → questions → setting → results preview → literature → roadmap.
+
+### Data Section
+- Be very detailed on data collection and construction.
+- Describe sources, cleaning procedures, sample selection criteria in depth.
+- Include enough detail that another researcher could replicate the dataset.
+
+### Results Section
+- Write substantial prose around results, not just "Table X shows Y."
+- Interpret magnitudes, discuss economic significance, compare to benchmarks.
+- Each finding deserves multiple sentences of discussion.
+
+### Figures & Tables
+- Figure/table notes should be detailed enough to make them self-contained.
+- Reader should understand the figure without reading the main text.
+- Include: data source, sample period, variable definitions, methodology notes.
+- Figure notes must be: footnote size, left-aligned, and single-spaced.
+
+---
+
 ## Workflow Orchestration
 
 ### 1. Plan Mode Default
